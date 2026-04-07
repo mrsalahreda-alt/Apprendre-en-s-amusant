@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apprendre en s'amusant</title>
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --bg-2: #fef6e8;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #5b5ff8;
+      --primary-dark: #4549d8;
+      --secondary: #12bcd4;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --shadow: 0 14px 40px rgba(31, 41, 55, 0.12);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #dbeafe 0%, transparent 35%),
+        radial-gradient(circle at top right, #fde68a 0%, transparent 30%),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+      color: var(--text);
+      min-height: 100%;
+    }
+
+    body {
+      padding: 14px;
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      min-height: calc(100vh - 28px);
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 16px;
+    }
+
+    .top-hero {
+      background: linear-gradient(135deg, #5b5ff8, #12bcd4);
+      color: white;
+      border-radius: 28px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .hero-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      line-height: 1.15;
+    }
+
+    .hero-title p {
+      margin: 6px 0 0;
+      opacity: 0.95;
+      font-size: 0.96rem;
+    }
+
+    .sound-toggle {
+      border: none;
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border-radius: 999px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .stat-card .label {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-bottom: 6px;
+    }
+
+    .stat-card .value {
+      font-size: 1.28rem;
+      font-weight: 800;
+    }
+
+    .xp-bar-wrap {
+      margin-top: 8px;
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .xp-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fde047, #f97316);
+      transition: width 0.25s ease;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .sidebar, .content-card {
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .sidebar {
+      padding: 14px;
+      align-self: start;
+      position: sticky;
+      top: 190px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 4px 6px 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .menu {
+      display: grid;
+      gap: 10px;
+    }
+
+    .menu button {
+      border: none;
+      text-align: left;
+      border-radius: 18px;
+      padding: 14px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #ffffff;
+      color: var(--text);
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+      box-shadow: 0 8px 20px rgba(91,95,248,0.08);
+    }
+
+    .menu button.active,
+    .menu button:hover {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .badges-panel {
+      margin-top: 14px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 12px;
+    }
+
+    .badges-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-pill {
+      background: #eef2ff;
+      color: #4338ca;
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge-pill.locked {
+      background: #f3f4f6;
+      color: #9ca3af;
+    }
+
+    .content-card {
+      padding: 18px;
+      min-height: 650px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .screen-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .screen-head h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.45rem;
+    }
+
+    .hint {
+      color: var(--muted);
+      margin: 4px 0 0;
+      font-size: 0.96rem;
+    }
+
+    .micro-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .question-box {
+      background: linear-gradient(135deg, #ffffff, #f8fbff);
+      border: 2px solid #e0e7ff;
+      border-radius: 24px;
+      padding: 26px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .question {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .helper {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 0.96rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    input, select {
+      border: 2px solid #dbeafe;
+      background: white;
+      border-radius: 16px;
+      padding: 14px 14px;
+      font-size: 1rem;
+      outline: none;
+      min-width: 180px;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--secondary);
+    }
+
+    .action {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 800;
+      color: white;
+      font-size: 0.98rem;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .action:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .btn-primary { background: var(--primary); }
+    .btn-secondary { background: var(--secondary); }
+    .btn-success { background: var(--success); }
+    .btn-warning { background: var(--warning); }
+
+    .result {
+      min-height: 34px;
+      margin-top: 16px;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .choice-btn {
+      border: none;
+      border-radius: 20px;
+      padding: 18px 12px;
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      min-height: 64px;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .choice-btn:hover {
+      transform: scale(1.02);
+      background: #e0e7ff;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .mobile-nav {
+      display: none;
+    }
+
+    .level-up-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .level-up-modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: white;
+      width: min(460px, 100%);
+      border-radius: 28px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: popIn 0.26s ease;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.7rem;
+      color: var(--primary);
+    }
+
+    .modal-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .reward-box {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 14px;
+      margin: 14px 0 18px;
+      font-weight: 700;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 980px) {
+      .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        position: sticky;
+        bottom: 10px;
+        z-index: 50;
+        margin-top: 18px;
+        background: rgba(255,255,255,0.88);
+        backdrop-filter: blur(10px);
+        border-radius: 22px;
+        padding: 8px;
+        box-shadow: var(--shadow);
+      }
+
+      .mobile-nav button {
+        border: none;
+        background: white;
+        border-radius: 16px;
+        padding: 10px 8px;
+        font-size: 0.92rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .mobile-nav button.active {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 8px;
+      }
+
+      .app {
+        padding: 10px;
+        border-radius: 24px;
+      }
+
+      .top-hero {
+        border-radius: 22px;
+        padding: 18px 14px;
+      }
+
+      .hero-title h1 {
+        font-size: 1.35rem;
+      }
+
+      .dashboard {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .content-card {
+        padding: 14px;
+        min-height: auto;
+      }
+
+      .question {
+        font-size: 1.35rem;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      input, select, .action {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top-hero">
+      <div class="hero-title">
+        <div>
+          <h1>🎓 Apprendre en s'amusant</h1>
+          <p>Une mini application éducative avec sons, XP, niveaux et récompenses.</p>
+        </div>
+        <button id="soundToggle" class="sound-toggle" onclick="toggleSound()">🔊 Son activé</button>
+      </div>
+
+      <div class="dashboard">
+        <div class="stat-card">
+          <div class="label">⭐ Score</div>
+          <div class="value" id="score">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="label">🧑‍🎓 Niveau</div>
+          <div class="value" id="level">1</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="label">⚡ XP</div>
+          <div class="value"><span id="xp">0</span> / <span id="xpNeeded">100</span></div>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar" id="xpBar"></div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="label">🏆 Badges débloqués</div>
+          <div class="value" id="badgeCount">0</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <aside class="sidebar">
+        <div class="section-title">Rubriques</div>
+        <nav class="menu" id="menuDesktop">
+          <button class="active" onclick="showScreen('maths', this)">🔢 Maths</button>
+          <button onclick="showScreen('francais', this)">📖 Français</button>
+          <button onclick="showScreen('jeu', this)">🎮 Jeu</button>
+          <button onclick="showScreen('memoire', this)">🧠 Mémoire</button>
+          <button onclick="showScreen('culture', this)">🌍 Culture</button>
+          <button onclick="showScreen('alphabet', this)">🔤 Alphabet</button>
+          <button onclick="showScreen('couleurs', this)">🎨 Couleurs</button>
+        </nav>
+
+        <div class="badges-panel">
+          <div class="section-title">Récompenses</div>
+          <div class="badges-list" id="badgesList"></div>
+        </div>
+      </aside>
+
+      <main class="content-card">
+        <section id="maths" class="screen active">
+          <div class="screen-head">
+            <div>
+              <h2>🔢 Mathématiques</h2>
+              <p class="hint">Résous l’opération pour gagner des points et de l’XP.</p>
+            </div>
+            <div class="micro-badge" id="badgeMath">Niveau facile</div>
+          </div>
+
+          <div class="question-box">
+            <p class="question" id="questionMath"></p>
+            <div class="helper">Choisis un niveau puis réponds.</div>
+          </div>
+
+          <div class="controls">
+            <select id="difficulty" onchange="changeDifficulty()">
+              <option value="facile">Facile</option>
+              <option value="moyen">Moyen</option>
+              <option value="difficile">Difficile</option>
+            </select>
+            <input type="number" id="reponseMath" placeholder="Ta réponse" />
+            <button class="action btn-primary" onclick="checkMath()">Valider</button>
+            <button class="action btn-secondary" onclick="newMathQuestion()">Nouvelle question</button>
+          </div>
+
+          <div class="result" id="resultatMath"></div>
+        </section>
+
+        <section id="francais" class="screen">
+          <div class="screen-head">
+            <div>
+              <h2>📖 Français</h2>
+              <p class="hint">Complète le mot avec la bonne lettre.</p>
+            </div>
+            <div class="micro-badge" id="badgeFr">Orthographe</div>
+          </div>
+
+          <div class="question-box">
+            <p class="question" id="questionFr"></p>
+            <div class="helper">Entre la lettre manquante.</div>
+          </div>
+
+          <div class="controls">
+            <input type="text" id="reponseFr" maxlength="2" placeholder="La lettre" />
+            <button class="action btn-primary" onclick="checkFrench()">Valider</button>
+            <button class="action btn-secondary" onclick="newFrenchQuestion()">Nouveau mot</button>
+          </div>
+
+          <div class="result" id="resultatFr"></div>
+        </section>
+
+        <section id="jeu" class="screen">
+          <div class="screen-head">
+            <div>
+              <h2>🎮 Jeu rapide</h2>
+              <p class="hint">Clique le bon nombre le plus vite possible.</p>
+            </div>
+            <div class="micro-badge" id="badgeJeu">Rapidité</div>
+          </div>
+
+          <div class="question-box">
+            <p class="question" id="questionJeu"></p>
+            <div class="helper">Un seul nombre est correct.</div>
+          </div>
+
+          <div class="choices" id="jeuChoices"></div>
+          <div class="controls">
+            <button class="action btn-warning" onclick="generateNumberGame()">Rejouer</button>
+          </div>
+          <div class="result" id="resultatJeu"></div>
+        </section>
+
+        <section id="memoire" class="screen">
+          <div class="screen-head">
+            <div>
+              <h2>🧠 Mémoire</h2>
+              <p class="hint">Observe la séquence puis retape-la.</p>
+            </div>
+            <div class="micro-badge" id="badgeMemoire">Concentration</div>
+          </div>
+
+          <div class="question-box">
+            <p class="question" id="sequenceMemoire"></p>
+            <div class="helper">La séquence disparaît après 2 secondes.</div>
+          </div>
+
+          <div class="controls">
+            <input type="text" id="reponseMemoire" placeholder="Ex : 3-8-1" />
+            <button class="action btn-primary" onclick="checkMemory()">Valider</button>
+            <button class="action btn-secondary" onclick="generateMemory()">Nouvelle séquence</button>
+          </div>
+
+          <div class="result" id="resultatMemoire"></div>
+        </section>
+
+        <section id="culture" class="screen">
+          <div class="screen-head">
+            <div>
+              <h2>🌍 Culture générale</h2>
+              <p class="hint">Réponds à la question.</p>
+            </div>
+            <div class="micro-badge" id="badgeCulture">Curiosité</div>
+          </div>
+
+          <div class="question-box">
+            <p class="question" id="questionCulture"></p>
+            <div class="helper">Écris ta réponse en toutes lettres ou avec un chiffre.</div>
+          </div>
+
+          <div class="controls">
+            <input type="text" id="reponseCulture" placeholder="Ta réponse" />
+            <button class="action btn-primary" onclick="checkCulture()">Valider</button>
+            <button class="action btn-secondary" onclick="newCultureQuestion()">Question suivante</button>
+          </div>
+
+          <div class="result" id="resultatCulture"></div>
+        </section>
+
+        <section id="alphabet" class="screen">
+          <div class="screen-head">
+            <div>
+              <h2>🔤 Alphabet</h2>
+              <p class="hint">Trouve la lettre qui vient après.</p>
+            </div>
+            <div class="micro-badge" id="badgeAlphabet">Lecture</div>
+          </div>
+
+          <div class="question-box">
+            <p class="question" id="questionAlphabet"></p>
+            <div class="helper">Exemple : après A vient B.</div>
+          </div>
+
+          <div class="controls">
+            <input type="text" id="reponseAlphabet" maxlength="1" placeholder="La lettre" />
+            <button class="action btn-primary" onclick="checkAlphabet()">Valider</button>
+          </div>
+
+          <div class="result" id="resultatAlphabet"></div>
+        </section>
+
+        <section id="couleurs" class="screen">
+          <div class="screen-head">
+            <div>
+              <h2>🎨 Couleurs</h2>
+              <p class="hint">Clique sur la bonne couleur.</p>
+            </div>
+            <div class="micro-badge" id="badgeCouleur">Observation</div>
+          </div>
+
+          <div class="question-box">
+            <p class="question" id="questionCouleur"></p>
+            <div class="helper">Lis bien avant de cliquer.</div>
+          </div>
+
+          <div class="choices" id="colorChoices"></div>
+          <div class="result" id="resultatCouleur"></div>
+        </section>
+
+        <div class="footer-actions">
+          <button class="action btn-success" onclick="resetProgress()">Réinitialiser la progression</button>
+          <button class="action btn-secondary" onclick="showBadgesOnly()">Voir mes badges</button>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" id="menuMobile">
+      <button class="active" onclick="showScreenMobile('maths', this)">Maths</button>
+      <button onclick="showScreenMobile('francais', this)">Français</button>
+      <button onclick="showScreenMobile('jeu', this)">Jeu</button>
+      <button onclick="showScreenMobile('memoire', this)">Mémoire</button>
+      <button onclick="showScreenMobile('culture', this)">Culture</button>
+      <button onclick="showScreenMobile('alphabet', this)">Alphabet</button>
+      <button onclick="showScreenMobile('couleurs', this)">Couleurs</button>
+      <button onclick="showBadgesOnly()">Badges</button>
+    </nav>
+  </div>
+
+  <div class="level-up-modal" id="levelUpModal">
+    <div class="modal-card">
+      <h3>🎉 Niveau supérieur !</h3>
+      <p>Bravo, tu viens de monter de niveau.</p>
+      <div class="reward-box" id="levelRewardText">Tu progresses super bien !</div>
+      <button class="action btn-primary" onclick="closeLevelModal()">Continuer</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------------------------
+    // Etat global
+    // ---------------------------
+    let score = 0;
+    let xp = 0;
+    let level = 1;
+    let soundEnabled = true;
+    let difficulty = "facile";
+    let totalCorrect = 0;
+    let badgeSet = [];
+
+    let currentMathAnswer = 0;
+    let currentFrench = null;
+    let currentTargetNumber = 0;
+    let currentMemory = [];
+    let currentCulture = null;
+    let currentLetter = "A";
+    let currentColor = "";
+
+    const STORAGE_KEY = "app_educative_progress_v2";
+
+    const frenchWords = [
+      { question: "CH _ T", answer: "A", mot: "CHAT" },
+      { question: "L _ N E", answer: "U", mot: "LUNE" },
+      { question: "P _ M M E", answer: "O", mot: "POMME" },
+      { question: "É C _ L E", answer: "O", mot: "ÉCOLE" },
+      { question: "M A _ S O N", answer: "I", mot: "MAISON" },
+      { question: "F L _ U R", answer: "E", mot: "FLEUR" }
+    ];
+
+    const cultureQuestions = [
+      { q: "Quelle est la capitale de la France ?", a: ["PARIS"] },
+      { q: "Combien y a-t-il de jours dans une semaine ?", a: ["7", "SEPT"] },
+      { q: "Quelle planète habite-t-on ?", a: ["TERRE", "LA TERRE"] },
+      { q: "Quel animal miaule ?", a: ["CHAT", "LE CHAT"] },
+      { q: "Combien font 2 + 2 ?", a: ["4", "QUATRE"] },
+      { q: "Quel est le contraire de chaud ?", a: ["FROID"] }
+    ];
+
+    const colors = ["rouge", "bleu", "vert", "jaune", "rose", "orange"];
+
+    const allBadges = [
+      { id: "first_win", name: "🌟 Premier succès", test: s => s.totalCorrect >= 1 },
+      { id: "xp_100", name: "⚡ 100 XP", test: s => s.xp >= 100 },
+      { id: "xp_300", name: "🔥 300 XP", test: s => s.xp >= 300 },
+      { id: "level_3", name: "🧑‍🎓 Niveau 3", test: s => s.level >= 3 },
+      { id: "level_5", name: "🚀 Niveau 5", test: s => s.level >= 5 },
+      { id: "score_10", name: "⭐ 10 bonnes réponses", test: s => s.totalCorrect >= 10 },
+      { id: "score_25", name: "🏅 25 bonnes réponses", test: s => s.totalCorrect >= 25 },
+      { id: "score_50", name: "🏆 50 bonnes réponses", test: s => s.totalCorrect >= 50 }
+    ];
+
+    // ---------------------------
+    // Sons
+    // ---------------------------
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration, type = "sine", volume = 0.03) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.value = volume;
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.12, "triangle", 0.04);
+      setTimeout(() => playTone(659.25, 0.12, "triangle", 0.04), 90);
+      setTimeout(() => playTone(783.99, 0.16, "triangle", 0.04), 180);
+    }
+
+    function playErrorSound() {
+      playTone(220, 0.12, "sawtooth", 0.035);
+      setTimeout(() => playTone(180, 0.16, "sawtooth", 0.03), 80);
+    }
+
+    function playLevelUpSound() {
+      playTone(523.25, 0.1, "triangle", 0.04);
+      setTimeout(() => playTone(659.25, 0.1, "triangle", 0.04), 90);
+      setTimeout(() => playTone(783.99, 0.12, "triangle", 0.04), 180);
+      setTimeout(() => playTone(1046.5, 0.24, "triangle", 0.05), 300);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundToggle").textContent = soundEnabled ? "🔊 Son activé" : "🔇 Son coupé";
+      saveProgress();
+    }
+
+    // ---------------------------
+    // Utilitaires progression
+    // ---------------------------
+    function xpNeededForCurrentLevel() {
+      return 100 + (level - 1) * 50;
+    }
+
+    function updateHeaderUI() {
+      document.getElementById("score").textContent = score;
+      document.getElementById("xp").textContent = xp;
+      document.getElementById("level").textContent = level;
+      document.getElementById("xpNeeded").textContent = xpNeededForCurrentLevel();
+      document.getElementById("badgeCount").textContent = badgeSet.length;
+
+      const percent = Math.min((xp / xpNeededForCurrentLevel()) * 100, 100);
+      document.getElementById("xpBar").style.width = percent + "%";
+    }
+
+    function rewardTextForLevel(lv) {
+      if (lv === 2) return "🎁 Tu débloques le badge de progression.";
+      if (lv === 3) return "🎁 Tu es maintenant un vrai petit champion.";
+      if (lv === 4) return "🎁 Tu avances très vite, continue.";
+      if (lv >= 5) return "🎁 Niveau expert en cours de construction !";
+      return "🎁 Super montée de niveau !";
+    }
+
+    function addReward(points = 1, earnedXp = 20) {
+      score += points;
+      totalCorrect += 1;
+      xp += earnedXp;
+
+      let leveledUp = false;
+      while (xp >= xpNeededForCurrentLevel()) {
+        xp -= xpNeededForCurrentLevel();
+        level += 1;
+        leveledUp = true;
+      }
+
+      updateBadges();
+      updateHeaderUI();
+      saveProgress();
+
+      if (leveledUp) {
+        playLevelUpSound();
+        document.getElementById("levelRewardText").textContent = rewardTextForLevel(level);
+        document.getElementById("levelUpModal").classList.add("show");
+      }
+    }
+
+    function closeLevelModal() {
+      document.getElementById("levelUpModal").classList.remove("show");
+    }
+
+    function updateBadges() {
+      const state = { score, xp, level, totalCorrect };
+      const newlyUnlocked = [];
+
+      allBadges.forEach(badge => {
+        if (!badgeSet.includes(badge.id) && badge.test(state)) {
+          badgeSet.push(badge.id);
+          newlyUnlocked.push(badge.name);
+        }
+      });
+
+      renderBadges();
+
+      if (newlyUnlocked.length) {
+        saveProgress();
+      }
+    }
+
+    function renderBadges() {
+      const list = document.getElementById("badgesList");
+      list.innerHTML = "";
+
+      allBadges.forEach(badge => {
+        const span = document.createElement("span");
+        span.className = "badge-pill" + (badgeSet.includes(badge.id) ? "" : " locked");
+        span.textContent = badge.name;
+        list.appendChild(span);
+      });
+    }
+
+    function saveProgress() {
+      const data = {
+        score, xp, level, soundEnabled, difficulty, totalCorrect, badgeSet
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function loadProgress() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        score = data.score ?? 0;
+        xp = data.xp ?? 0;
+        level = data.level ?? 1;
+        soundEnabled = data.soundEnabled ?? true;
+        difficulty = data.difficulty ?? "facile";
+        totalCorrect = data.totalCorrect ?? 0;
+        badgeSet = Array.isArray(data.badgeSet) ? data.badgeSet : [];
+      } catch (e) {
+        console.error("Erreur de chargement de la sauvegarde :", e);
+      }
+    }
+
+    function resetProgress() {
+      if (!confirm("Tu veux vraiment remettre le score, l'XP et les badges à zéro ?")) return;
+      score = 0;
+      xp = 0;
+      level = 1;
+      totalCorrect = 0;
+      badgeSet = [];
+      difficulty = "facile";
+      document.getElementById("difficulty").value = difficulty;
+      updateBadges();
+      updateHeaderUI();
+      saveProgress();
+      newMathQuestion();
+      newFrenchQuestion();
+      generateNumberGame();
+      generateMemory();
+      newCultureQuestion();
+      newAlphabetQuestion();
+      generateColorGame();
+      clearResults();
+    }
+
+    function clearResults() {
+      [
+        "resultatMath",
+        "resultatFr",
+        "resultatJeu",
+        "resultatMemoire",
+        "resultatCulture",
+        "resultatAlphabet",
+        "resultatCouleur"
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = "";
+      });
+    }
+
+    // ---------------------------
+    // Navigation
+    // ---------------------------
+    function showScreen(id, btn) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      document.querySelectorAll("#menuDesktop button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll("#menuMobile button").forEach(b => b.classList.remove("active"));
+      const mobileBtns = document.querySelectorAll("#menuMobile button");
+      mobileBtns.forEach(b => {
+        if (b.textContent.toLowerCase().includes(id === "francais" ? "français" : id)) {
+          b.classList.add("active");
+        }
+      });
+    }
+
+    function showScreenMobile(id, btn) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      document.querySelectorAll("#menuMobile button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.querySelectorAll("#menuDesktop button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll("#menuDesktop button").forEach(b => {
+        const txt = b.textContent.toLowerCase();
+        if (txt.includes(id === "francais" ? "français" : id)) b.classList.add("active");
+      });
+    }
+
+    function showBadgesOnly() {
+      alert("Badges débloqués : " + (badgeSet.length ? badgeSet.map(id => {
+        const found = allBadges.find(b => b.id === id);
+        return found ? found.name : id;
+      }).join(", ") : "aucun pour le moment"));
+    }
+
+    // ---------------------------
+    // Difficulté
+    // ---------------------------
+    function changeDifficulty() {
+      difficulty = document.getElementById("difficulty").value;
+      document.getElementById("badgeMath").textContent = "Niveau " + difficulty;
+      saveProgress();
+      newMathQuestion();
+      generateNumberGame();
+      generateMemory();
+    }
+
+    function maxByDifficulty() {
+      if (difficulty === "facile") return 10;
+      if (difficulty === "moyen") return 20;
+      return 50;
+    }
+
+    // ---------------------------
+    // Maths
+    // ---------------------------
+    function newMathQuestion() {
+      const max = maxByDifficulty();
+      let a = Math.floor(Math.random() * max) + 1;
+      let b = Math.floor(Math.random() * max) + 1;
+      let ops = difficulty === "facile" ? ["+"] : difficulty === "moyen" ? ["+", "-"] : ["+", "-", "×"];
+      let op = ops[Math.floor(Math.random() * ops.length)];
+
+      if (op === "-") {
+        if (b > a) [a, b] = [b, a];
+        currentMathAnswer = a - b;
+      } else if (op === "×") {
+        a = Math.floor(Math.random() * 10) + 1;
+        b = Math.floor(Math.random() * 10) + 1;
+        currentMathAnswer = a * b;
+      } else {
+        currentMathAnswer = a + b;
+      }
+
+      document.getElementById("questionMath").textContent = `${a} ${op} ${b} = ?`;
+      document.getElementById("reponseMath").value = "";
+      document.getElementById("resultatMath").textContent = "";
+      document.getElementById("badgeMath").textContent = "Niveau " + difficulty;
+    }
+
+    function checkMath() {
+      const rep = Number(document.getElementById("reponseMath").value);
+      const result = document.getElementById("resultatMath");
+
+      if (rep === currentMathAnswer) {
+        result.textContent = "✅ Bravo, bonne réponse ! +20 XP";
+        result.style.color = "var(--success)";
+        playSuccessSound();
+        addReward(1, 20);
+        newMathQuestion();
+      } else {
+        result.textContent = "❌ Essaie encore.";
+        result.style.color = "var(--danger)";
+        playErrorSound();
+      }
+    }
+
+    // ---------------------------
+    // Français
+    // ---------------------------
+    function newFrenchQuestion() {
+      currentFrench = frenchWords[Math.floor(Math.random() * frenchWords.length)];
+      document.getElementById("questionFr").textContent = `Complète le mot : ${currentFrench.question}`;
+      document.getElementById("reponseFr").value = "";
+      document.getElementById("resultatFr").textContent = "";
+    }
+
+    function checkFrench() {
+      const rep = document.getElementById("reponseFr").value.trim().toUpperCase();
+      const result = document.getElementById("resultatFr");
+
+      if (rep === currentFrench.answer) {
+        result.textContent = `✅ Oui ! Le mot est ${currentFrench.mot}. +18 XP`;
+        result.style.color = "var(--success)";
+        playSuccessSound();
+        addReward(1, 18);
+        newFrenchQuestion();
+      } else {
+        result.textContent = "❌ Ce n'est pas la bonne lettre.";
+        result.style.color = "var(--danger)";
+        playErrorSound();
+      }
+    }
+
+    // ---------------------------
+    // Jeu nombre
+    // ---------------------------
+    function generateNumberGame() {
+      const zone = document.getElementById("jeuChoices");
+      const result = document.getElementById("resultatJeu");
+      zone.innerHTML = "";
+      result.textContent = "";
+
+      const max = maxByDifficulty();
+      currentTargetNumber = Math.floor(Math.random() * max) + 1;
+      document.getElementById("questionJeu").textContent = `Clique sur le nombre ${currentTargetNumber}`;
+
+      let set = new Set([currentTargetNumber]);
+      while (set.size < 6) {
+        set.add(Math.floor(Math.random() * max) + 1);
+      }
+
+      [...set].sort(() => Math.random() - 0.5).forEach(n => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = n;
+        btn.onclick = () => checkNumberGame(n);
+        zone.appendChild(btn);
+      });
+    }
+
+    function checkNumberGame(val) {
+      const result = document.getElementById("resultatJeu");
+
+      if (val === currentTargetNumber) {
+        result.textContent = "✅ Gagné ! +15 XP";
+        result.style.color = "var(--success)";
+        playSuccessSound();
+        addReward(1, 15);
+        generateNumberGame();
+      } else {
+        result.textContent = "❌ Mauvais nombre.";
+        result.style.color = "var(--danger)";
+        playErrorSound();
+      }
+    }
+
+    // ---------------------------
+    // Mémoire
+    // ---------------------------
+    function generateMemory() {
+      const size = difficulty === "facile" ? 3 : difficulty === "moyen" ? 4 : 5;
+      currentMemory = [];
+      for (let i = 0; i < size; i++) {
+        currentMemory.push(Math.floor(Math.random() * 9) + 1);
+      }
+
+      document.getElementById("sequenceMemoire").textContent = currentMemory.join(" - ");
+      document.getElementById("reponseMemoire").value = "";
+      document.getElementById("resultatMemoire").textContent = "";
+
+      setTimeout(() => {
+        document.getElementById("sequenceMemoire").textContent = "❓ ❓ ❓";
+      }, 2000);
+    }
+
+    function checkMemory() {
+      const rep = document.getElementById("reponseMemoire").value.trim().replace(/\s+/g, "");
+      const good = currentMemory.join("-");
+      const result = document.getElementById("resultatMemoire");
+
+      if (rep === good) {
+        result.textContent = "✅ Très bonne mémoire ! +22 XP";
+        result.style.color = "var(--success)";
+        playSuccessSound();
+        addReward(1, 22);
+        generateMemory();
+      } else {
+        result.textContent = `❌ Raté. Réponse : ${good}`;
+        result.style.color = "var(--danger)";
+        playErrorSound();
+      }
+    }
+
+    // ---------------------------
+    // Culture
+    // ---------------------------
+    function newCultureQuestion() {
+      currentCulture = cultureQuestions[Math.floor(Math.random() * cultureQuestions.length)];
+      document.getElementById("questionCulture").textContent = currentCulture.q;
+      document.getElementById("reponseCulture").value = "";
+      document.getElementById("resultatCulture").textContent = "";
+    }
+
+    function checkCulture() {
+      const rep = document.getElementById("reponseCulture").value.trim().toUpperCase();
+      const result = document.getElementById("resultatCulture");
+
+      if (currentCulture.a.includes(rep)) {
+        result.textContent = "✅ Bonne réponse ! +20 XP";
+        result.style.color = "var(--success)";
+        playSuccessSound();
+        addReward(1, 20);
+        newCultureQuestion();
+      } else {
+        result.textContent = "❌ Mauvaise réponse.";
+        result.style.color = "var(--danger)";
+        playErrorSound();
+      }
+    }
+
+    // ---------------------------
+    // Alphabet
+    // ---------------------------
+    function newAlphabetQuestion() {
+      const code = 65 + Math.floor(Math.random() * 24);
+      currentLetter = String.fromCharCode(code);
+      document.getElementById("questionAlphabet").textContent = `Quelle lettre vient après ${currentLetter} ?`;
+      document.getElementById("reponseAlphabet").value = "";
+      document.getElementById("resultatAlphabet").textContent = "";
+    }
+
+    function checkAlphabet() {
+      const rep = document.getElementById("reponseAlphabet").value.trim().toUpperCase();
+      const good = String.fromCharCode(currentLetter.charCodeAt(0) + 1);
+      const result = document.getElementById("resultatAlphabet");
+
+      if (rep === good) {
+        result.textContent = "✅ Correct ! +14 XP";
+        result.style.color = "var(--success)";
+        playSuccessSound();
+        addReward(1, 14);
+      } else {
+        result.textContent = `❌ Non. Réponse : ${good}`;
+        result.style.color = "var(--danger)";
+        playErrorSound();
+      }
+
+      setTimeout(newAlphabetQuestion, 800);
+    }
+
+    // ---------------------------
+    // Couleurs
+    // ---------------------------
+    function generateColorGame() {
+      const zone = document.getElementById("colorChoices");
+      const result = document.getElementById("resultatCouleur");
+      zone.innerHTML = "";
+      result.textContent = "";
+
+      currentColor = colors[Math.floor(Math.random() * colors.length)];
+      document.getElementById("questionCouleur").textContent = `Clique sur : ${currentColor}`;
+
+      [...colors].sort(() => Math.random() - 0.5).forEach(color => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = color;
+        btn.onclick = () => checkColorGame(color);
+        zone.appendChild(btn);
+      });
+    }
+
+    function checkColorGame(color) {
+      const result = document.getElementById("resultatCouleur");
+
+      if (color === currentColor) {
+        result.textContent = "✅ Bravo ! +12 XP";
+        result.style.color = "var(--success)";
+        playSuccessSound();
+        addReward(1, 12);
+        generateColorGame();
+      } else {
+        result.textContent = "❌ Essaie encore.";
+        result.style.color = "var(--danger)";
+        playErrorSound();
+      }
+    }
+
+    // ---------------------------
+    // Init
+    // ---------------------------
+    function init() {
+      loadProgress();
+      document.getElementById("difficulty").value = difficulty;
+      document.getElementById("soundToggle").textContent = soundEnabled ? "🔊 Son activé" : "🔇 Son coupé";
+      updateBadges();
+      updateHeaderUI();
+      newMathQuestion();
+      newFrenchQuestion();
+      generateNumberGame();
+      generateMemory();
+      newCultureQuestion();
+      newAlphabetQuestion();
+      generateColorGame();
+      renderBadges();
+
+      document.addEventListener("click", ensureAudio, { once: true });
+      document.addEventListener("keydown", ensureAudio, { once: true });
+    }
+
+    init();
+  </script>
+</body>
+</html>
