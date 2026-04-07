@@ -557,17 +557,23 @@
     <div class="main-grid">
       <aside class="sidebar">
         <div class="section-title">Rubriques</div>
-        <nav class="menu" id="menuDesktop">
-          <button class="active" onclick="showScreen('maths', this)">🔢 Maths</button>
+ <nav class="menu" id="menuDesktop">
+  <button class="active" onclick="showScreen('maths', this)">🔢 Maths</button>
   <button onclick="showScreen('francais', this)">📖 Français</button>
   <button onclick="showScreen('jeu', this)">🎮 Jeu</button>
   <button onclick="showScreen('memoire', this)">🧠 Mémoire</button>
   <button onclick="showScreen('culture', this)">🌍 Culture</button>
   <button onclick="showScreen('alphabet', this)">🔤 Alphabet</button>
   <button onclick="showScreen('couleurs', this)">🎨 Couleurs</button>
+  
+  <!-- NOUVEAU -->
   <button onclick="ouvrirSite()">🌐 Mon site</button>
-        </nav>
+</nav>
+/* AJOUT DANS TON SCRIPT */
 
+function ouvrirSite() {
+  window.open("https://mrsalahreda-alt.github.io/Apprendre-en-s-amusant/", "_blank");
+}
         <div class="badges-panel">
           <div class="section-title">Récompenses</div>
           <div class="badges-list" id="badgesList"></div>
